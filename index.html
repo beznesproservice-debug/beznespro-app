@@ -226,9 +226,9 @@ function loginView(msg){
     <h2>مفتاح الدخول</h2>
     <p class="sub" style="color:var(--mute)">الصق المفتاح الذي نسخته من Supabase. يُحفظ على هذا الجهاز فقط.</p>
     ${msg ? `<div class="err">${esc(msg)}</div>` : ''}
-    <label for="k">المفتاح</label><input type="password" id="k" autocomplete="off" required minlength="32">
+    <label for="k">المفتاح</label><input type="password" id="k" autocomplete="off" required>
     <div class="btns"><button class="save" type="submit">دخول</button><span></span></div></form>`;
-  $('login').addEventListener('submit', e => { e.preventDefault(); setKey($('k').value.trim()); load(); });
+  $('login').addEventListener('submit', e => { e.preventDefault(); const raw = $('k').value; const m = raw.match(/[0-9a-f]{48}/i); if (!m) { loginView('المفتاح يجب أن يكون 48 حرفاً (أرقام وحروف a-f). الصق قيمة الخانة value فقط.'); return; } setKey(m[0].toLowerCase()); load(); });
 }
 
 async function load(){
