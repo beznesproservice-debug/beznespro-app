@@ -171,9 +171,8 @@ function digits(p){ return String(p || '').replace(/[^\d]/g, ''); }
 
 function bucket(l){
   if (['paid','lost','delivered'].includes(l.stage)) return 'closed';
-  if (l.stage === 'new') return 'now';
-  if (l.follow_up && new Date(l.follow_up) <= new Date()) return 'now';
-  return 'follow';
+  if (l.follow_up) return new Date(l.follow_up) <= new Date() ? 'now' : 'follow';
+  return l.stage === 'new' ? 'now' : 'follow';
 }
 
 function renderStats(){
@@ -185,7 +184,7 @@ function renderStats(){
 }
 
 function card(l){
-  const late = l.stage === 'new' && (Date.now() - new Date(l.created).getTime()) > 5 * 60000;
+  const late = l.stage === 'new' && !l.calls && (Date.now() - new Date(l.created).getTime()) > 5 * 60000;
   const d = digits(l.phone);
   const info = [
     ['الدولة', l.country ? esc(l.country) + (l.in_uae ? ' (داخل الإمارات)' : '') : ''],
@@ -195,7 +194,7 @@ function card(l){
     ['أفضل وقت', esc(l.best_time)],
     ['البريد', esc(l.email)],
     ['ملاحظاته', esc(l.notes)],
-    ['المتابعة', l.follow_up && l.stage !== 'new' ? fmt(l.follow_up) : ''],
+    ['المتابعة', l.follow_up ? fmt(l.follow_up) : ''],
     ['سبب الخسارة', l.lost_reason ? LOST[l.lost_reason] : '']
   ].filter(x => x[1]).map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join('');
   const last = l.last ? `<div class="last">آخر إجراء: ${OUT[l.last.outcome] || (l.last.kind === 'note' ? 'ملاحظة' : '')}${l.last.note ? ' — ' + esc(l.last.note) : ''} · ${ago(l.last.at)} · مكالمات: ${l.calls}</div>` : '';
