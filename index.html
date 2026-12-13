@@ -61,6 +61,7 @@ main{max-width:760px;margin:0 auto;padding:14px 12px 40px}
     <button type="button" data-tab="agents" aria-pressed="false">✳ وكلاء AI</button>
     <button type="button" data-tab="content" aria-pressed="false">✎ المحتوى</button>
     <button type="button" data-tab="closed" aria-pressed="false">✓ مغلقة</button>
+    <button type="button" data-tab="cust" aria-pressed="false">👥 العملاء</button>
     <button type="button" data-tab="inv" aria-pressed="false">🧾 الفواتير</button>
   </nav>
 </header>
@@ -144,6 +145,14 @@ select.q{width:100%;font-size:16px;padding:10px;border-radius:12px;border:1px so
 .it{width:100%;border-collapse:collapse;margin:10px 0}.it th{font-size:12px;color:var(--mute);text-align:start;padding:4px}.it td{padding:3px}.it td:nth-child(2){width:120px}.it td:nth-child(3),.it td:nth-child(4){width:50px;text-align:center}
 .ipanel button:not(.save):not(.cancel){background:#1b2539;color:var(--ink)}
 #printarea{display:none}
+.ipanel select,.ipanel textarea,.dsec textarea,.csearch{width:100%;font-size:16px;padding:8px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-family:inherit}
+.k4{grid-template-columns:repeat(4,minmax(0,1fr))!important}.k4 b{font-size:17px!important}main{padding-bottom:90px}
+.fab{position:fixed;left:16px;bottom:16px;z-index:15;background:var(--acc);color:#fff;border:0;border-radius:999px;padding:14px 20px;font-size:16px;font-weight:700;box-shadow:0 6px 20px rgba(0,0,0,.4)}
+.crow{display:flex;justify-content:space-between;gap:10px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;margin:8px 0;cursor:pointer;width:100%;color:var(--ink);text-align:start;font:inherit}
+.crow b{font-size:16px}.crow small{color:var(--mute);display:block}.crow .due{color:#f59e0b;font-weight:700}
+.src{display:inline-block;font-size:11px;padding:2px 8px;border-radius:999px;background:#14532d;color:#bbf7d0;margin-inline-start:4px}
+.nm{background:none;border:0;color:inherit;font:inherit;padding:0;cursor:pointer;text-decoration:underline dotted;text-underline-offset:4px}
+.rq{border:1px solid var(--line);border-radius:14px;padding:12px;margin:10px 0}.tl{font-size:13px;color:var(--mute);margin:4px 0;padding-inline-start:10px;border-inline-start:2px solid var(--line)}
 @media print{body>*:not(#printarea){display:none!important}#printarea{display:block!important}body{background:#fff;padding:0!important}@page{size:A4;margin:12mm}}
 .pv{font-family:Arial,Helvetica,sans-serif;color:#1d2433;background:#fff;direction:ltr;font-size:12px;width:100%}
 .pv .hd{display:flex;justify-content:space-between;align-items:flex-start}.pv .brand{display:flex;gap:12px;align-items:center}.pv .brand img{height:70px}
@@ -178,6 +187,18 @@ select.q{width:100%;font-size:16px;padding:10px;border-radius:12px;border:1px so
   <p class="muted" id="i-sum"></p>
   <div class="btns"><button class="save" type="button" id="i-save">حفظ وإصدار</button><button class="cancel" type="button" id="i-print" disabled>PDF / طباعة</button></div>
 </div></div>
+<div class="inv" id="addc" role="dialog" aria-modal="true" aria-labelledby="addc-t"><div class="ipanel">
+  <div class="row"><h2 id="addc-t">عميل جديد</h2><button type="button" class="cancel" id="addc-x">إغلاق</button></div>
+  <div class="ig" id="addc-who"><label>الاسم<input id="a-name" autocomplete="off"></label><label>رقم الهاتف / الواتساب<input id="a-phone" inputmode="tel" autocomplete="off" placeholder="05xxxxxxxx أو +971..."></label></div>
+  <div class="ig"><label>جاء من<select id="a-src"><option value="whatsapp">واتساب</option><option value="phone_call">مكالمة</option><option value="walk_in">زيارة للمكتب</option><option value="referral">توصية من شخص</option><option value="organic_social">سوشيال ميديا</option><option value="other">أخرى</option></select></label>
+  <label>الخدمة<select id="a-svc"></select></label>
+  <label>المرحلة<select id="a-stage"><option value="new">جديد (لم أكلمه بعد)</option><option value="contacted">تكلمنا</option><option value="qualified">مؤهّل</option><option value="quote_sent">أرسلت عرض سعر</option><option value="paid">دفع</option></select></label>
+  <label>عرض السعر (درهم)<input id="a-quote" type="number" min="0"></label>
+  <label>متابعة<select id="a-fu"><option value="">بدون</option><option value="3h">بعد 3 ساعات</option><option value="tomorrow">غداً 10 صباحاً</option><option value="2d">بعد يومين</option><option value="7d">بعد أسبوع</option></select></label></div>
+  <label class="ck" style="display:block;margin-top:8px">ملاحظات (ماذا طلب، ماذا قلت له)<textarea id="a-notes" rows="3" style="width:100%"></textarea></label>
+  <div class="btns"><button class="save" type="button" id="a-save">حفظ</button><span class="muted" id="a-hint"></span></div>
+</div></div>
+<button type="button" class="fab" id="fab" aria-label="إضافة عميل">+ عميل</button>
 <div id="printarea" aria-hidden="true"></div>
 <div class="toast" id="toast" role="status"></div>
 
@@ -274,13 +295,14 @@ function card(l){
     ? `<div class="acts"><button type="button" data-act="reopen" data-id="${l.id}">إعادة فتح</button><button type="button" data-act="note" data-id="${l.id}">ملاحظة</button><button type="button" data-inv="${l.id}">🧾 فاتورة</button></div>`
     : `<div class="acts">${ACTIONS.map(x => `<button type="button" class="${x.cls}" data-act="${x.a}" data-id="${l.id}">${x.t}</button>`).join('')}<button type="button" data-inv="${l.id}" style="grid-column:1/-1">🧾 فاتورة</button></div>`;
   return `<article class="card${late ? ' late' : ''}">
-    <div class="row"><div><div class="name">${esc(l.name)}</div><span class="svc">${SVC[l.service] || esc(l.service)}</span> <span class="stage">${STAGE[l.stage] || esc(l.stage)}</span></div>
+    <div class="row"><div><div class="name"><button type="button" class="nm" data-cust="${l.customer_id || ''}">${esc(l.name)}</button>${l.source && l.source !== 'website_form' ? `<span class="src">${SRC[l.source] || esc(l.source)}</span>` : ''}</div><span class="svc">${SVC[l.service] || esc(l.service)}</span> <span class="stage">${STAGE[l.stage] || esc(l.stage)}</span></div>
     <div class="age${late ? ' bad' : ''}">${late ? 'متأخر · ' : ''}${ago(l.created)}</div></div>
     <dl>${info}</dl>${last}
     ${d ? `<div class="contact"><a class="call" href="tel:+${d}">اتصال</a><a class="wa" href="https://wa.me/${d}" target="_blank" rel="noopener">واتساب</a></div><div class="num">+${d}</div>` : ''}
     ${acts}</article>`;
 }
 
+const SRC = {website_form:'نموذج الموقع', whatsapp:'واتساب', phone_call:'مكالمة', walk_in:'زيارة للمكتب', referral:'توصية', organic_social:'سوشيال', meta_ads:'إعلان ميتا', google_ads:'إعلان جوجل', b2b_referral:'شريك', other:'أخرى'};
 const NET = {facebook:'Facebook', instagram:'Instagram', tiktok:'TikTok', linkedin:'LinkedIn', threads:'Threads'};
 const AGENT = {analyst:'وكيل التقارير', writer:'وكيل المحتوى', publisher:'وكيل النشر', designer:'وكيل التصميم', editor:'وكيل المونتاج', scout:'وكيل رصد السوق', comments:'وكيل التعليقات', ads:'وكيل الإعلانات'};
 const n0 = v => (v === null || v === undefined) ? '—' : Number(v).toLocaleString('en');
@@ -400,6 +422,7 @@ function render(){
   $('list').classList.toggle('dash', tab === 'dash');
   if (tab === 'pipe') { renderPipe(); return; }
   if (tab === 'inv') { renderInvTab(); return; }
+  if (tab === 'cust') { renderCust(); return; }
   if (tab === 'agents') { renderAgents(); return; }
   if (tab === 'content') { renderContent(); return; }
   if (tab === 'dash') { renderDash(); $('upd').textContent = 'آخر تحديث ' + new Date().toLocaleTimeString('ar-AE', {hour:'numeric', minute:'2-digit'}); return; }
@@ -531,6 +554,68 @@ async function renderInvTab(){
   $('bank-s').addEventListener('click', async () => { try { await rpc('app_set_bank', {p_key:getKey(), p_text:$('bank-t').value}); toast('تم الحفظ'); } catch (err) { toast('لم يُحفظ: ' + err.message); } });
   $('list').querySelectorAll('[data-open-inv]').forEach(btn => btn.addEventListener('click', () => { const b = I.find(x => x.id === btn.dataset.openInv); openInv(b.request_id, b); }));
 }
+let addFor = null, custQ = '', custTimer = null;
+function fuTime(v){ if (!v) return null; const d = new Date(); if (v === '3h') d.setHours(d.getHours() + 3); else { d.setDate(d.getDate() + ({tomorrow:1, '2d':2, '7d':7}[v] || 1)); d.setHours(10, 0, 0, 0); } return d.toISOString(); }
+function openAdd(cust){
+  addFor = cust || null;
+  $('addc-t').textContent = cust ? 'طلب جديد لـ ' + cust.name : 'عميل جديد';
+  $('addc-who').style.display = cust ? 'none' : '';
+  $('a-svc').innerHTML = Object.entries(SVC).map(([k, v]) => `<option value="${k}">${v}</option>`).join('');
+  ['a-name','a-phone','a-quote','a-notes'].forEach(i => $(i).value = ''); $('a-src').value = 'whatsapp'; $('a-stage').value = 'contacted'; $('a-fu').value = 'tomorrow'; $('a-hint').textContent = '';
+  $('addc').classList.add('open'); if (!cust) setTimeout(() => $('a-name').focus(), 50);
+}
+$('fab').addEventListener('click', () => openAdd());
+$('addc-x').addEventListener('click', () => $('addc').classList.remove('open'));
+$('a-save').addEventListener('click', async () => {
+  if (!addFor && !$('a-name').value.trim()) { toast('اكتب اسم العميل'); return; }
+  if (!addFor && digits($('a-phone').value).length < 7) { toast('اكتب رقم الهاتف'); return; }
+  const p = {customer_id:addFor ? addFor.id : null, name:$('a-name').value, phone:$('a-phone').value, source:$('a-src').value, service:$('a-svc').value,
+    stage:$('a-stage').value, quote_aed:$('a-quote').value || null, notes:$('a-notes').value, follow_up:$('a-stage').value === 'paid' ? null : fuTime($('a-fu').value)};
+  $('a-save').disabled = true;
+  try { const r = await rpc('app_add_customer', {p_key:getKey(), p});
+    $('addc').classList.remove('open'); toast(r.existing_customer && !addFor ? 'الرقم موجود — أُضيف الطلب لملف نفس العميل' : 'تم الحفظ');
+    data = await rpc('app_leads', {p_key:getKey()}); renderStats(); openCust(r.customer_id); }
+  catch (err) { toast('لم يُحفظ: ' + err.message); } finally { $('a-save').disabled = false; }
+});
+async function renderCust(){
+  $('list').innerHTML = `<section class="dsec"><h3>العملاء</h3><input class="csearch" id="csq" type="search" placeholder="ابحث بالاسم أو الرقم" value="${esc(custQ)}"><div class="btns" style="margin-top:8px"><button class="save" type="button" id="cadd">+ عميل جديد (واتساب / مكالمة / زيارة)</button><span></span></div><div id="clist"><p class="muted">جاري التحميل…</p></div></section>`;
+  $('cadd').addEventListener('click', () => openAdd());
+  $('csq').addEventListener('input', e => { custQ = e.target.value; clearTimeout(custTimer); custTimer = setTimeout(fillCust, 300); });
+  fillCust();
+}
+async function fillCust(){
+  let C = []; try { C = await rpc('app_customers', {p_key:getKey(), p_q:custQ || null}) || []; } catch (err) { $('clist').innerHTML = `<p class="muted">تعذّر التحميل: ${esc(err.message)}</p>`; return; }
+  if (!$('clist')) return;
+  $('clist').innerHTML = C.length ? C.map(c => { const due = Number(c.invoiced) - Number(c.paid); return `<button type="button" class="crow" data-open-c="${c.id}"><span><b>${esc(c.name)}</b>${c.source ? `<span class="src">${SRC[c.source] || esc(c.source)}</span>` : ''}<small>${esc(c.phone || '')} · ${(c.services || []).map(s => SVC[s] || s).join('، ')}</small></span><span style="text-align:end"><small>${c.requests} طلب · فواتير ${Number(c.invoiced).toLocaleString('en')}</small>${due > 0 ? `<span class="due">متبقي ${due.toLocaleString('en')}</span>` : ''}</span></button>`; }).join('') : '<p class="muted">لا يوجد عملاء بهذا البحث.</p>';
+  $('clist').querySelectorAll('[data-open-c]').forEach(b => b.addEventListener('click', () => openCust(b.dataset.openC)));
+}
+async function openCust(id){
+  tab = 'cust'; document.querySelectorAll('nav [data-tab]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.tab === 'cust')));
+  $('list').classList.remove('dash'); $('list').innerHTML = '<p class="empty">جاري التحميل…</p>'; window.scrollTo(0, 0);
+  let c; try { c = await rpc('app_customer', {p_key:getKey(), p_id:id}); } catch (err) { toast('تعذّر فتح الملف: ' + err.message); return; }
+  if (!c) { $('list').innerHTML = '<p class="empty">العميل غير موجود.</p>'; return; }
+  await loadInv();
+  const d = digits(c.phone); const allInv = c.requests.flatMap(r => r.invoices);
+  const tot = allInv.filter(b => b.status !== 'cancelled').reduce((a, b) => a + Number(b.amount_aed), 0), paid = allInv.filter(b => b.status !== 'cancelled').reduce((a, b) => a + Number(b.paid_aed || 0), 0);
+  $('list').innerHTML = `<p><button type="button" class="cancel" id="cback">→ كل العملاء</button></p>
+  <section class="dsec"><h3>${esc(c.name)} ${c.source ? `<span class="src">${SRC[c.source] || esc(c.source)}</span>` : ''}</h3>
+    ${d ? `<div class="contact"><a class="call" href="tel:+${d}">اتصال</a><a class="wa" href="https://wa.me/${d}" target="_blank" rel="noopener">واتساب</a></div><div class="num">+${d}</div>` : ''}
+    <div class="kp k4"><div><b>${c.requests.length}</b><span>طلبات</span></div><div><b>${tot.toLocaleString('en')}</b><span>فواتير (درهم)</span></div><div><b>${paid.toLocaleString('en')}</b><span>مدفوع</span></div><div><b>${(tot - paid).toLocaleString('en')}</b><span>متبقي</span></div></div>
+    <p class="muted">عميل منذ ${new Date(c.created).toLocaleDateString('ar-AE', {day:'numeric', month:'short', year:'numeric'})}</p>
+    <details><summary>تعديل بيانات العميل</summary><div class="ig"><label>الاسم<input id="ce-name" value="${esc(c.name)}"></label><label>الهاتف<input id="ce-phone" value="${esc(c.phone || '')}"></label><label>البريد<input id="ce-email" value="${esc(c.email || '')}"></label><label>الدولة<input id="ce-country" value="${esc(c.country || '')}"></label></div>
+      <label class="ck" style="display:block">ملاحظات عامة عن العميل<textarea id="ce-notes" rows="3">${esc(c.notes || '')}</textarea></label><div class="btns"><button class="save" type="button" id="ce-save">حفظ</button><span></span></div></details>
+    <div class="btns" style="margin-top:10px"><button class="save" type="button" id="cnew">+ طلب جديد لنفس العميل</button><span></span></div></section>
+  ${c.requests.map(r => `<section class="rq"><div class="row"><div><span class="svc">${SVC[r.service] || esc(r.service)}</span> <span class="stage">${STAGE[r.stage] || esc(r.stage)}</span></div><small class="muted">${new Date(r.created).toLocaleDateString('ar-AE', {day:'numeric', month:'short', year:'numeric'})}</small></div>
+    ${r.notes ? `<p>${esc(r.notes)}</p>` : ''}${r.quote_aed ? `<p class="muted">عرض السعر: ${Number(r.quote_aed).toLocaleString('en')} درهم</p>` : ''}
+    ${r.invoices.map(b => `<div class="bar"><span>${esc(b.invoice_no || 'مسودة')}</span><span class="muted">${Number(b.amount_aed).toLocaleString('en')} درهم · ${b.status === 'paid' ? 'مدفوعة' : 'متبقي ' + (Number(b.amount_aed) - Number(b.paid_aed || 0)).toLocaleString('en')}</span><span><button type="button" data-cinv="${b.id}" data-req="${r.id}">فتح</button></span></div>`).join('')}
+    <div class="btns"><button type="button" data-inv="${r.id}">🧾 فاتورة جديدة / تعديل</button><span></span></div>
+    ${r.activities.slice(0, 8).map(a => `<div class="tl">${fmt(a.at)} — ${a.kind === 'whatsapp' ? 'واتساب' : a.kind === 'call' ? 'مكالمة' : 'ملاحظة'}${a.outcome && a.outcome !== 'other' ? ' · ' + (OUT[a.outcome] || a.outcome) : ''}${a.note ? ' · ' + esc(a.note) : ''}</div>`).join('')}
+  </section>`).join('')}`;
+  $('cback').addEventListener('click', () => { tab = 'cust'; renderCust(); });
+  $('cnew').addEventListener('click', () => openAdd(c));
+  $('ce-save').addEventListener('click', async () => { try { await rpc('app_customer_update', {p_key:getKey(), p_id:c.id, p:{name:$('ce-name').value, phone:$('ce-phone').value, email:$('ce-email').value, country:$('ce-country').value, notes:$('ce-notes').value}}); toast('تم الحفظ'); data = await rpc('app_leads', {p_key:getKey()}); openCust(c.id); } catch (err) { toast('لم يُحفظ: ' + err.message); } });
+  $('list').querySelectorAll('[data-cinv]').forEach(btn => btn.addEventListener('click', () => { const r = c.requests.find(x => x.id === btn.dataset.req); const b = r.invoices.find(x => x.id === btn.dataset.cinv); openInv(r.id, b); }));
+}
 function closeSheet(){ $('sheet').classList.remove('open'); cur = null; }
 
 $('sheet').addEventListener('click', e => {
@@ -557,7 +642,7 @@ $('sheet-form').addEventListener('submit', async e => {
   finally { btn.disabled = false; }
 });
 
-$('list').addEventListener('click', e => { const v = e.target.closest('[data-inv]'); if (v) { openInv(v.dataset.inv); return; } const b = e.target.closest('[data-act]'); if (b) openSheet(b.dataset.act, b.dataset.id); });
+$('list').addEventListener('click', e => { const c = e.target.closest('[data-cust]'); if (c && c.dataset.cust) { openCust(c.dataset.cust); return; } const v = e.target.closest('[data-inv]'); if (v) { openInv(v.dataset.inv); return; } const b = e.target.closest('[data-act]'); if (b) openSheet(b.dataset.act, b.dataset.id); });
 $('tabs').addEventListener('click', e => {
   const b = e.target.closest('[data-tab]'); if (!b) return;
   tab = b.dataset.tab; $('tabs').querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b)); render();
