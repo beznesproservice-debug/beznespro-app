@@ -35,7 +35,7 @@ h1{margin:0;font-size:20px;line-height:1.1}
 .st span{font-size:12px;color:#c8d0dc}
 .st.hot b{color:#ff9a76}
 nav{display:flex;gap:6px;max-width:760px;margin:12px auto 0}
-nav button{flex:1;background:transparent;color:#c8d0dc;border:1px solid rgba(255,255,255,.2)}
+nav button{flex:1;background:transparent;color:#c8d0dc;border:1px solid rgba(255,255,255,.2);font-size:14px;padding:6px 4px;white-space:nowrap}
 nav button[aria-pressed=true]{background:#fff;color:var(--navy)}
 main{max-width:760px;margin:0 auto;padding:14px 12px 40px}
 </style>
@@ -49,6 +49,7 @@ main{max-width:760px;margin:0 auto;padding:14px 12px 40px}
     <button type="button" data-tab="now" aria-pressed="true">اتصل الآن</button>
     <button type="button" data-tab="follow" aria-pressed="false">متابعة</button>
     <button type="button" data-tab="closed" aria-pressed="false">مغلقة</button>
+    <button type="button" data-tab="dash" aria-pressed="false">اللوحة</button>
   </nav>
 </header>
 
@@ -74,6 +75,18 @@ dt{color:var(--mute)}dd{margin:0;overflow-wrap:anywhere}
 .acts .bad{background:light-dark(#fbe4e3,#3a1c1b);color:var(--warn)}
 .empty{text-align:center;color:var(--mute);padding:40px 10px}
 .err{background:light-dark(#fbe4e3,#3a1c1b);color:var(--warn);border-radius:12px;padding:12px;margin-bottom:12px}
+.dsec{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:12px}
+.dsec h3{margin:0 0 10px;font-size:16px}
+.kp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.kp div{background:var(--bg);border-radius:12px;padding:10px;text-align:center}
+.kp b{display:block;font-size:24px;line-height:1.1}.kp span{display:block;font-size:12px;color:var(--mute)}
+.bar{display:grid;grid-template-columns:7.5em minmax(0,1fr) 2.5em;gap:8px;align-items:center;font-size:14px;margin:6px 0}
+.bar i{display:block;height:12px;border-radius:6px;background:var(--acc);min-width:2px}
+.days{display:flex;align-items:flex-end;gap:3px;height:70px;margin-top:6px}
+.days i{flex:1;background:var(--navy);border-radius:3px 3px 0 0;min-height:2px}
+@media (prefers-color-scheme:dark){.days i{background:#7f9cd6}}
+.ok{color:var(--ok);font-weight:700}.no{color:var(--warn);font-weight:700}
+.muted{color:var(--mute);font-size:13px}
 </style>
 <main id="list"><p class="empty">جاري التحميل…</p></main>
 
@@ -140,7 +153,7 @@ const SHEET = {
   note:{t:'ملاحظة', s:'أضف ملاحظة على الطلب.', when:[]}
 };
 
-let data = null, tab = 'now', cur = null, choice = {when:null, reason:null}, timer = null;
+let dash = null, data = null, tab = 'now', cur = null, choice = {when:null, reason:null}, timer = null;
 const $ = id => document.getElementById(id);
 const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const getKey = () => { try { return localStorage.getItem(KEY_NAME) || ''; } catch { return ''; } };
@@ -209,9 +222,46 @@ function card(l){
     ${acts}</article>`;
 }
 
+const NET = {facebook:'Facebook', instagram:'Instagram', tiktok:'TikTok', linkedin:'LinkedIn', threads:'Threads'};
+const AGENT = {analyst:'وكيل التقارير', writer:'وكيل المحتوى', publisher:'وكيل النشر', designer:'وكيل التصميم', editor:'وكيل المونتاج', scout:'وكيل رصد السوق', comments:'وكيل التعليقات', ads:'وكيل الإعلانات'};
+const n0 = v => (v === null || v === undefined) ? '—' : Number(v).toLocaleString('en');
+function bars(obj, labels){
+  const e = Object.entries(obj || {}); if (!e.length) return '<p class="muted">لا يوجد بعد.</p>';
+  const max = Math.max(...e.map(x => x[1]));
+  return e.sort((a, b) => b[1] - a[1]).map(([k, v]) => `<div class="bar"><span>${esc(labels[k] || k)}</span><i style="width:${Math.max(2, v / max * 100)}%"></i><b>${v}</b></div>`).join('');
+}
+function renderDash(){
+  if (!dash) { $('list').innerHTML = '<p class="empty">جاري تحميل اللوحة…</p>'; return; }
+  const f30 = dash.funnel.d30 || {}, sum = o => Object.values(o || {}).reduce((a, b) => a + b, 0);
+  const leads30 = sum(f30), q30 = (f30.qualified || 0) + (f30.quote_sent || 0) + (f30.paid || 0) + (f30.in_progress || 0) + (f30.delivered || 0);
+  const spend30 = Number(dash.ads.spend_30 || 0);
+  const lastLead = dash.last_lead_at ? ago(dash.last_lead_at) : 'لا يوجد';
+  const days = dash.leads_by_day || [], dmax = Math.max(1, ...days.map(d => d.n));
+  const ag = dash.agents || [];
+  const stale = a => (Date.now() - new Date(a.ran_at).getTime()) > 36 * 3600000;
+  $('list').innerHTML = `
+  <section class="dsec"><h3>آخر 30 يوماً</h3><div class="kp">
+    <div><b>${leads30}</b><span>طلبات</span></div>
+    <div><b>${q30}</b><span>مؤهّلون فأعلى</span></div>
+    <div><b>${f30.paid || 0}</b><span>دفعوا</span></div>
+    <div><b>${n0(spend30)}</b><span>صرف إعلانات (درهم)</span></div>
+    <div><b>${leads30 && spend30 ? Math.round(spend30 / leads30) : '—'}</b><span>تكلفة الطلب</span></div>
+    <div><b>${q30 && spend30 ? Math.round(spend30 / q30) : '—'}</b><span>تكلفة المؤهّل</span></div>
+  </div><p class="muted">آخر طلب وصل: ${lastLead}</p></section>
+  <section class="dsec"><h3>الطلبات يومياً (14 يوماً)</h3><div class="days">${days.map(d => `<i title="${d.day}: ${d.n}" style="height:${Math.max(3, d.n / dmax * 100)}%"></i>`).join('')}</div></section>
+  <section class="dsec"><h3>مراحل الطلبات (30 يوماً)</h3>${bars(f30, STAGE)}</section>
+  <section class="dsec"><h3>حسب الخدمة</h3>${bars(dash.funnel.by_service_30, SVC)}</section>
+  <section class="dsec"><h3>لماذا خسرنا العملاء</h3>${bars(dash.funnel.lost_30, LOST)}</section>
+  <section class="dsec"><h3>الإعلانات</h3>${(dash.ads.top_campaigns_30 || []).length
+      ? dash.ads.top_campaigns_30.map(c => `<div class="bar"><span>${esc(c.campaign)}</span><span class="muted">${c.platform === 'meta' ? 'Meta' : 'Google'} · ${n0(c.results)} ${esc(c.result_type || '')}</span><b>${n0(c.spend)}</b></div>`).join('')
+      : '<p class="muted">لا يوجد صرف إعلانات في آخر 30 يوماً.</p>'}</section>
+  <section class="dsec"><h3>السوشيال ميديا</h3>${(dash.social || []).length ? `<div class="kp">${dash.social.map(x => `<div><b>${n0(x.followers)}</b><span>متابعو ${NET[x.network] || esc(x.network)}</span><span class="muted">وصول ${n0(x.reach)} · منشورات ${n0(x.posts)}</span></div>`).join('')}</div><p class="muted">آخر يوم: ${esc(dash.social[0].day)}</p>` : '<p class="muted">لا بيانات بعد.</p>'}</section>
+  <section class="dsec"><h3>الوكلاء</h3>${ag.length ? ag.map(a => `<div class="bar"><span>${AGENT[a.agent] || esc(a.agent)}</span><span class="${a.status === 'ok' && !stale(a) ? 'ok' : 'no'}">${stale(a) ? 'متوقف؟' : a.status === 'ok' ? 'يعمل' : a.status === 'partial' ? 'جزئي' : 'فشل'} · ${ago(a.ran_at)}</span><span></span></div><p class="muted">${esc(a.summary)}</p>`).join('') : '<p class="muted">لم يعمل أي وكيل بعد.</p>'}</section>`;
+}
 function render(){
   if (!data) return;
   renderStats();
+  if (tab === 'dash') { renderDash(); $('upd').textContent = 'آخر تحديث ' + new Date().toLocaleTimeString('ar-AE', {hour:'numeric', minute:'2-digit'}); return; }
   const L = data.leads.filter(l => bucket(l) === tab);
   const empty = {now:'لا يوجد أحد ينتظر اتصالك الآن.', follow:'لا توجد متابعات قادمة.', closed:'لا توجد طلبات مغلقة بعد.'}[tab];
   $('list').innerHTML = L.length ? L.map(card).join('') : `<p class="empty">${empty}</p>`;
@@ -235,6 +285,7 @@ async function load(){
   if (!k) return loginView();
   try {
     data = await rpc('app_leads', {p_key:k});
+    try { dash = await rpc('app_dashboard', {p_key:k}); } catch {}
     render();
     clearInterval(timer); timer = setInterval(load, 60000);
   } catch (e) {
