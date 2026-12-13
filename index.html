@@ -6,13 +6,13 @@
 <meta name="robots" content="noindex, nofollow">
 <meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#14213d">
-<title>BeznesPro | العملاء</title>
+<title>BeznesPro | AI Sales &amp; Marketing</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;
---bg:light-dark(#f2f0ec,#0f141c);--card:light-dark(#fff,#18202b);--ink:light-dark(#151a21,#eef1f5);
---mute:light-dark(#5d6672,#9aa4b2);--line:light-dark(#e2ded7,#263140);--navy:#14213d;
+:root{color-scheme:dark;--blue:#3b82f6;--grn:#22c55e;
+--bg:#0a0f1a;--card:#111827;--ink:#e8edf5;
+--mute:#8b97ab;--line:#1f2b40;--navy:#0d1424;
 --acc:#e0562b;--ok:#1f8a4c;--warn:#c9302c;--gold:#c99a2e}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "IBM Plex Sans Arabic",system-ui,sans-serif;overflow-x:clip;padding-bottom:env(safe-area-inset-bottom)}
@@ -34,22 +34,33 @@ h1{margin:0;font-size:20px;line-height:1.1}
 .st b{display:block;font-size:20px;line-height:1.1}
 .st span{font-size:12px;color:#c8d0dc}
 .st.hot b{color:#ff9a76}
-nav{display:flex;gap:6px;max-width:760px;margin:12px auto 0}
-nav button{flex:1;background:transparent;color:#c8d0dc;border:1px solid rgba(255,255,255,.2);font-size:14px;padding:6px 4px;white-space:nowrap}
-nav button[aria-pressed=true]{background:#fff;color:var(--navy)}
+nav{display:flex;gap:6px;max-width:760px;margin:12px auto 0;overflow-x:auto;scrollbar-width:none}nav::-webkit-scrollbar{display:none}
+nav button{flex:0 0 auto;background:transparent;color:#c8d0dc;border:1px solid rgba(255,255,255,.2);font-size:14px;padding:6px 4px;white-space:nowrap}
+nav button[aria-pressed=true]{background:var(--acc);color:#fff;border-color:var(--acc)}
+@media (min-width:1000px){
+ body{padding-inline-start:230px}
+ header{position:sticky}
+ nav{position:fixed;top:0;inset-inline-start:0;bottom:0;width:230px;flex-direction:column;margin:0;padding:96px 14px 14px;background:#070b14;border-inline-end:1px solid var(--line);z-index:6}
+ nav button{text-align:start;border:0;width:100%}
+ .top,.stats{max-width:1180px}
+ main{max-width:1180px}
+}
 main{max-width:760px;margin:0 auto;padding:14px 12px 40px}
 </style>
 <header>
   <div class="top">
-    <div><h1>عملاء BeznesPro</h1><div class="sub" id="upd">جاري التحميل…</div></div>
+    <div><h1><span style="color:var(--acc)">✳</span> BeznesPro · AI Sales &amp; Marketing</h1><div class="sub" id="upd">جاري التحميل…</div></div>
     <button class="ref" id="refresh" type="button">تحديث</button>
   </div>
   <div class="stats" id="stats"></div>
   <nav id="tabs">
-    <button type="button" data-tab="now" aria-pressed="true">اتصل الآن</button>
-    <button type="button" data-tab="follow" aria-pressed="false">متابعة</button>
-    <button type="button" data-tab="closed" aria-pressed="false">مغلقة</button>
-    <button type="button" data-tab="dash" aria-pressed="false">اللوحة</button>
+    <button type="button" data-tab="dash" aria-pressed="true">▦ اللوحة</button>
+    <button type="button" data-tab="now" aria-pressed="false">☎ اتصل الآن</button>
+    <button type="button" data-tab="follow" aria-pressed="false">↻ متابعة</button>
+    <button type="button" data-tab="pipe" aria-pressed="false">⇶ Pipeline</button>
+    <button type="button" data-tab="agents" aria-pressed="false">✳ وكلاء AI</button>
+    <button type="button" data-tab="content" aria-pressed="false">✎ المحتوى</button>
+    <button type="button" data-tab="closed" aria-pressed="false">✓ مغلقة</button>
   </nav>
 </header>
 
@@ -89,6 +100,21 @@ dt{color:var(--mute)}dd{margin:0;overflow-wrap:anywhere}
 .muted{color:var(--mute);font-size:13px}
 @media (min-width:900px){main.dash{max-width:1180px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:start}main.dash .dsec{margin:0}main.dash .wide{grid-column:1/-1}}
 .dsec a{color:var(--acc)}
+.hero{background:linear-gradient(135deg,#111a2e,#0d1424);border-color:#24324d}
+.hks{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.hk{background:#0b1222;border:1px solid var(--line);border-radius:14px;padding:12px}
+.hk span{display:block;font-size:12px;color:var(--mute)}.hk b{display:block;font-size:28px;line-height:1.15;margin:4px 0}.hk b small{font-size:13px;color:var(--mute)}
+.hk i{font-style:normal;font-size:12px;font-weight:700}.hk i small{font-weight:400;color:var(--mute)}.up{color:var(--grn)}.dn{color:#f87171}
+.chartbox svg{width:100%;height:200px;display:block}.lg{display:flex;gap:14px;font-size:13px;margin-bottom:4px}.l1{color:var(--blue)}.l2{color:var(--grn)}
+.actrow{display:grid;grid-template-columns:auto auto minmax(0,1fr) auto;gap:8px;align-items:center;font-size:14px;padding:6px 0;border-bottom:1px solid var(--line)}
+.actrow em{font-style:normal;color:var(--mute);font-size:12px}
+.dot{width:9px;height:9px;border-radius:50%}.dot.g{background:var(--grn)}.dot.y{background:#eab308}.dot.r{background:#ef4444}
+.agrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.ag{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px}.ag p{margin:8px 0;color:var(--mute);font-size:14px}
+.pill{font-size:12px;font-weight:700;padding:2px 10px;border-radius:999px;white-space:nowrap}.pill.g{background:#0f2e1c;color:var(--grn)}.pill.y{background:#3a2f0b;color:#eab308}.pill.r{background:#3a1414;color:#f87171}
+.kan{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(200px,1fr);gap:10px;overflow-x:auto;padding-bottom:8px}
+.col{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px;min-height:200px}.col h3{margin:0 0 8px;font-size:15px;display:flex;justify-content:space-between}.col h3 span{color:var(--acc)}
+.mini{background:#0b1222;border:1px solid var(--line);border-radius:10px;padding:8px;margin-bottom:8px;font-size:13px}.mini b{display:block}.mini span{color:var(--mute)}.mini em{float:left;font-style:normal;color:var(--mute);font-size:12px}
 </style>
 <main id="list"><p class="empty">جاري التحميل…</p></main>
 
@@ -159,7 +185,7 @@ const SHEET = {
   note:{t:'ملاحظة', s:'أضف ملاحظة على الطلب.', when:[]}
 };
 
-let cat = [], dash = null, data = null, tab = 'now', cur = null, choice = {when:null, reason:null}, timer = null;
+let cat = [], dash = null, data = null, tab = 'dash', cur = null, choice = {when:null, reason:null}, timer = null;
 const $ = id => document.getElementById(id);
 const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const getKey = () => { try { return localStorage.getItem(KEY_NAME) || ''; } catch { return ''; } };
@@ -252,7 +278,21 @@ function renderDash(){
   const alerts = [];
   if (h.not_called) alerts.push(`<div class="bar"><span class="no">${h.not_called} طلب لم يُتصل به</span><span>مر أكثر من ساعة</span><span></span></div>`);
   if (h.overdue) alerts.push(`<div class="bar"><span class="no">${h.overdue} متابعة متأخرة</span><span>موعدها فات</span><span></span></div>`);
+  const S = dash.series_30 || [];
+  const sum7 = k => S.slice(-7).reduce((a, d) => a + d[k], 0), sumP = k => S.slice(-14, -7).reduce((a, d) => a + d[k], 0);
+  const delta = k => { const a = sum7(k), b = sumP(k); return b ? Math.round((a - b) / b * 100) : (a ? 100 : 0); };
+  const kpi = (label, val, dl) => `<div class="hk"><span>${label}</span><b>${val}</b>${dl === null ? '' : `<i class="${dl >= 0 ? 'up' : 'dn'}">${dl >= 0 ? '↑' : '↓'} ${Math.abs(dl)}% <small>عن الأسبوع السابق</small></i>`}</div>`;
+  const act = (dash.activity || []).filter(a => Date.now() - new Date(a.ran_at).getTime() < 86400000);
   $('list').innerHTML = `
+  <section class="dsec wide hero"><div class="hks">
+    ${kpi('طلبات جديدة (7 أيام)', sum7('leads'), delta('leads'))}
+    ${kpi('مؤهّلون (7 أيام)', sum7('qualified'), delta('qualified'))}
+    ${kpi('مكالمات (24 ساعة)', dash.calls_24h || 0, null)}
+    ${kpi('عروض أسعار (7 أيام)', dash.quotes_7d || 0, null)}
+    ${kpi('دخل 30 يوماً', fmtA(m.paid_30_aed) + ' <small>درهم</small>', null)}
+  </div></section>
+  <section class="dsec chartbox"><h3>الطلبات والمؤهّلون (30 يوماً)</h3><div class="lg"><span class="l1">● طلبات</span><span class="l2">● مؤهّلون</span></div><svg id="lc" viewBox="0 0 600 200" preserveAspectRatio="none" role="img" aria-label="رسم الطلبات والمؤهّلين"></svg></section>
+  <section class="dsec"><h3>نشاط وكلاء AI (24 ساعة)</h3>${act.length ? act.map(a => `<div class="actrow"><span class="dot ${a.status === 'ok' ? 'g' : a.status === 'partial' ? 'y' : 'r'}"></span><b>${AGENT[a.agent] || esc(a.agent)}</b><span class="muted">${esc(a.summary)}</span><em>${ago(a.ran_at)}</em></div>`).join('') : '<p class="muted">لم يعمل أي وكيل في آخر 24 ساعة. أول تقرير صباحي يعمل الساعة 6:41.</p>'}</section>
   <section class="dsec wide"><h3>تحتاج انتباهك الآن</h3>${alerts.length ? alerts.join('') : '<p class="ok">لا شيء متأخر.</p>'}${h.test_rows ? `<p class="muted">${h.test_rows} طلبات تجريبية لا تُحسب في الأرقام.</p>` : ''}</section>
   <section class="dsec"><h3>المال</h3><div class="kp">
     <div><b>${m.quotes_open_n || 0}</b><span>عروض مفتوحة</span></div>
@@ -281,12 +321,59 @@ function renderDash(){
   <section class="dsec"><h3>مواعيد الوكلاء</h3>${sched.map(x => `<div class="bar"><span>${x[0]}</span><span class="muted">${x[1]}</span><span></span></div><p class="muted">التشغيل القادم: ${x[2]}</p>`).join('')}<p class="muted">حملة إيميلات الوسطاء: موقوفة بقرارك منذ 10 ديسمبر.</p></section>
   <section class="dsec"><h3>قائمة الأسعار</h3>${(dash.catalog || []).map(c => `<div class="bar"><span>${esc(c.name)}</span><span></span><b dir="ltr" style="white-space:nowrap">${c.max ? fmtA(c.price) + ' – ' + fmtA(c.max) : fmtA(c.price)}</b></div>`).join('')}</section>
   <section class="dsec"><h3>روابط سريعة</h3><p><a href="https://www.beznesproservice.com/golden-visa-dubai" target="_blank" rel="noopener">صفحة الإقامة الذهبية</a> · <a href="https://www.beznesproservice.com/business-setup" target="_blank" rel="noopener">صفحة تأسيس الشركات</a> · <a href="https://app.metricool.com" target="_blank" rel="noopener">Metricool</a> · <a href="https://adsmanager.facebook.com" target="_blank" rel="noopener">Meta Ads</a> · <a href="https://manage.wix.com" target="_blank" rel="noopener">Wix</a></p></section>
-  <section class="dsec"><h3>الوكلاء</h3>${ag.length ? ag.map(a => `<div class="bar"><span>${AGENT[a.agent] || esc(a.agent)}</span><span class="${a.status === 'ok' && !stale(a) ? 'ok' : 'no'}">${stale(a) ? 'متوقف؟' : a.status === 'ok' ? 'يعمل' : a.status === 'partial' ? 'جزئي' : 'فشل'} · ${ago(a.ran_at)}</span><span></span></div><p class="muted">${esc(a.summary)}</p>`).join('') : '<p class="muted">لم يعمل أي وكيل بعد.</p>'}</section>`;
+  <section class="dsec"><h3>آخر تشغيل لكل وكيل</h3>${ag.length ? ag.map(a => `<div class="bar"><span>${AGENT[a.agent] || esc(a.agent)}</span><span class="${a.status === 'ok' && !stale(a) ? 'ok' : 'no'}">${stale(a) ? 'متوقف؟' : a.status === 'ok' ? 'يعمل' : a.status === 'partial' ? 'جزئي' : 'فشل'} · ${ago(a.ran_at)}</span><span></span></div><p class="muted">${esc(a.summary)}</p>`).join('') : '<p class="muted">لم يعمل أي وكيل بعد.</p>'}</section>`;
+  drawChart(S);
+}
+function drawChart(S){
+  const svg = $('lc'); if (!svg || !S.length) return;
+  const W = 600, H = 200, P = 18, max = Math.max(1, ...S.map(d => Math.max(d.leads, d.qualified)));
+  const x = i => W - P - i * (W - 2 * P) / (S.length - 1), y = v => H - P - v / max * (H - 2 * P);
+  const path = k => S.map((d, i) => (i ? 'L' : 'M') + x(i).toFixed(1) + ' ' + y(d[k]).toFixed(1)).join(' ');
+  const area = k => path(k) + ` L${x(S.length - 1)} ${H - P} L${x(0)} ${H - P} Z`;
+  const grid = [0, .5, 1].map(f => `<line x1="${P}" x2="${W - P}" y1="${y(max * f)}" y2="${y(max * f)}" stroke="#1f2b40"/><text x="${W - 2}" y="${y(max * f) + 4}" fill="#8b97ab" font-size="10" text-anchor="end">${Math.round(max * f)}</text>`).join('');
+  svg.innerHTML = `<defs><linearGradient id="g1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3b82f6" stop-opacity=".35"/><stop offset="1" stop-color="#3b82f6" stop-opacity="0"/></linearGradient><linearGradient id="g2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#22c55e" stop-opacity=".3"/><stop offset="1" stop-color="#22c55e" stop-opacity="0"/></linearGradient></defs>${grid}<path d="${area('leads')}" fill="url(#g1)"/><path d="${path('leads')}" fill="none" stroke="#3b82f6" stroke-width="2.5"/><path d="${area('qualified')}" fill="url(#g2)"/><path d="${path('qualified')}" fill="none" stroke="#22c55e" stroke-width="2.5"/>`;
+}
+const AG = [
+  {id:'analyst', n:'Analyst · وكيل التقارير', r:'يجمع الطلبات والإعلانات والسوشيال كل صباح ويرسل لك التقرير', t:'Supabase + Meta + Metricool', w:'كل يوم 6:41 ص'},
+  {id:'writer', n:'Writer + Publisher · المحتوى والنشر', r:'يكتب منشورات الأسبوع ويضعها للمراجعة — لا ينشر بدون موافقتك', t:'Claude + Metricool + Gmail', w:'كل أحد 9:17 ص'},
+  {id:'scout', n:'Scout · رصد السوق', r:'يراقب إعلانات المنافسين وتغييرات القوانين ويقترح 3 زوايا', t:'مكتبة إعلانات Meta + البحث', w:'كل سبت 10:23 ص'},
+  {id:'qualifier', n:'Qualifier · فرز العملاء', r:'النموذج يسأل عن الخدمة والدولة والعقار والتوقيت', t:'نموذج Wix → Supabase', w:'يعمل دائماً', always:true},
+  {id:'notify', n:'Notify · التنبيه', r:'إيميل لك خلال ثوانٍ مع كل طلب جديد', t:'أتمتة Wix → Gmail', w:'يعمل دائماً', always:true},
+  {id:'followup', n:'Follow-up · المتابعة', r:'يرجّع لك كل عميل في موعد متابعته ويُظهر المتأخر بالأحمر', t:'هذه الشاشة', w:'يعمل دائماً', always:true},
+  {id:'closer', n:'Closer · عروض الأسعار', r:'رسالة عرض سعر جاهزة بأسعارك المعتمدة، ترسلها أنت', t:'قائمة الأسعار + واتساب', w:'عند «أرسلت عرض»', always:true},
+  {id:'hunter', n:'Hunter + Outreach · الوسطاء', r:'حملة إيميلات الوسطاء العقاريين', t:'Gmail', w:'موقوفة بقرارك منذ 10 ديسمبر', paused:true}
+];
+function renderAgents(){
+  const last = Object.fromEntries((dash && dash.agents || []).map(a => [a.agent, a]));
+  $('list').innerHTML = `<div class="agrid">${AG.map(a => {
+    const l = last[a.id]; const st = a.paused ? ['موقوف', 'y'] : a.always ? ['يعمل', 'g'] : l ? (Date.now() - new Date(l.ran_at).getTime() > 36 * 3600000 ? ['متوقف؟', 'r'] : [l.status === 'ok' ? 'يعمل' : l.status === 'partial' ? 'جزئي' : 'فشل', l.status === 'ok' ? 'g' : l.status === 'partial' ? 'y' : 'r']) : ['لم يبدأ بعد', 'y'];
+    return `<article class="ag"><div class="row"><b>${a.n}</b><span class="pill ${st[1]}">${st[0]}</span></div><p>${a.r}</p><dl><dt>الأداة</dt><dd>${a.t}</dd><dt>الموعد</dt><dd>${a.w}</dd>${l ? `<dt>آخر تشغيل</dt><dd>${ago(l.ran_at)} — ${esc(l.summary)}</dd>` : ''}</dl></article>`; }).join('')}</div>
+  <p class="muted" style="margin-top:10px">أنت المدير: الوكلاء يجهّزون، وأنت توافق وتتصل وتقفل البيع. لا رد آلي على العملاء.</p>`;
+}
+function renderPipe(){
+  const cols = [['new','جديد'],['contacted','تم التواصل'],['qualified','مؤهّل'],['quote_sent','عرض سعر'],['paid','دفع'],['lost','خسرناه']];
+  $('list').innerHTML = `<div class="kan">${cols.map(([k, t]) => { const L = data.leads.filter(l => l.stage === k); const tot = L.reduce((a, l) => a + Number(l.quote_aed || 0), 0);
+    return `<section class="col"><h3>${t} <span>${L.length}</span></h3>${tot ? `<p class="muted">${tot.toLocaleString('en')} درهم</p>` : ''}${L.map(l => `<div class="mini"><b>${esc(l.name)}</b><span>${SVC[l.service] || esc(l.service)}</span><em>${ago(l.created)}</em></div>`).join('') || '<p class="muted">—</p>'}</section>`; }).join('')}</div>`;
+}
+function renderContent(){
+  const w = (dash && dash.agents || []).find(a => a.agent === 'writer'), sc = (dash && dash.agents || []).find(a => a.agent === 'scout');
+  $('list').innerHTML = `<section class="dsec"><h3>خطة المحتوى</h3>
+    <div class="bar"><span>Facebook</span><span class="muted">3 منشورات أسبوعياً · عربي</span><span></span></div>
+    <div class="bar"><span>Instagram</span><span class="muted">3 منشورات أسبوعياً · عربي</span><span></span></div>
+    <div class="bar"><span>TikTok</span><span class="muted">3 سكريبتات أسبوعياً · مصري</span><span></span></div>
+    <div class="bar"><span>LinkedIn</span><span class="muted">2 منشور أسبوعياً · إنجليزي · تنشره بيدك</span><span></span></div>
+    <p class="muted">المسودات تصلك كل أحد 9:17 في Gmail وفي Metricool للمراجعة. لا شيء يُنشر بدون موافقتك.</p></section>
+  <section class="dsec"><h3>آخر ما كتبه وكيل المحتوى</h3><p>${w ? esc(w.summary) + ' — ' + ago(w.ran_at) : 'أول تشغيل: الأحد 20 ديسمبر 9:17 ص.'}</p></section>
+  <section class="dsec"><h3>آخر تقرير لرصد السوق</h3><p>${sc ? esc(sc.summary) + ' — ' + ago(sc.ran_at) : 'أول تشغيل: السبت 19 ديسمبر 10:23 ص.'}</p></section>
+  <section class="dsec"><h3>روابط</h3><p><a href="https://app.metricool.com/planner" target="_blank" rel="noopener">Metricool Planner</a> · <a href="https://mail.google.com/mail/u/0/#drafts" target="_blank" rel="noopener">مسودات Gmail</a></p></section>`;
 }
 function render(){
   if (!data) return;
   renderStats();
   $('list').classList.toggle('dash', tab === 'dash');
+  if (tab === 'pipe') { renderPipe(); return; }
+  if (tab === 'agents') { renderAgents(); return; }
+  if (tab === 'content') { renderContent(); return; }
   if (tab === 'dash') { renderDash(); $('upd').textContent = 'آخر تحديث ' + new Date().toLocaleTimeString('ar-AE', {hour:'numeric', minute:'2-digit'}); return; }
   const L = data.leads.filter(l => bucket(l) === tab);
   const empty = {now:'لا يوجد أحد ينتظر اتصالك الآن.', follow:'لا توجد متابعات قادمة.', closed:'لا توجد طلبات مغلقة بعد.'}[tab];
