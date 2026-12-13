@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#14213d">
+<title>BeznesPro | العملاء</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#f2f0ec,#0f141c);--card:light-dark(#fff,#18202b);--ink:light-dark(#151a21,#eef1f5);
+--mute:light-dark(#5d6672,#9aa4b2);--line:light-dark(#e2ded7,#263140);--navy:#14213d;
+--acc:#e0562b;--ok:#1f8a4c;--warn:#c9302c;--gold:#c99a2e}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "IBM Plex Sans Arabic",system-ui,sans-serif;overflow-x:clip;padding-bottom:env(safe-area-inset-bottom)}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;border-radius:12px;min-height:44px;padding:8px 12px;font-weight:600}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{background:var(--navy);color:#fff;padding:calc(14px + env(safe-area-inset-top)) 16px 14px;position:sticky;top:0;z-index:5}
+.top{display:flex;align-items:center;justify-content:space-between;gap:8px;max-width:760px;margin:0 auto}
+h1{margin:0;font-size:20px;line-height:1.1}
+.sub{font-size:13px;color:#c8d0dc}
+.ref{background:rgba(255,255,255,.12);color:#fff;min-height:40px}
+.stats{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;max-width:760px;margin:12px auto 0}
+.st{background:rgba(255,255,255,.08);border-radius:10px;padding:6px 4px;text-align:center}
+.st b{display:block;font-size:20px;line-height:1.1}
+.st span{font-size:12px;color:#c8d0dc}
+.st.hot b{color:#ff9a76}
+nav{display:flex;gap:6px;max-width:760px;margin:12px auto 0}
+nav button{flex:1;background:transparent;color:#c8d0dc;border:1px solid rgba(255,255,255,.2)}
+nav button[aria-pressed=true]{background:#fff;color:var(--navy)}
+main{max-width:760px;margin:0 auto;padding:14px 12px 40px}
+</style>
+<header>
+  <div class="top">
+    <div><h1>عملاء BeznesPro</h1><div class="sub" id="upd">جاري التحميل…</div></div>
+    <button class="ref" id="refresh" type="button">تحديث</button>
+  </div>
+  <div class="stats" id="stats"></div>
+  <nav id="tabs">
+    <button type="button" data-tab="now" aria-pressed="true">اتصل الآن</button>
+    <button type="button" data-tab="follow" aria-pressed="false">متابعة</button>
+    <button type="button" data-tab="closed" aria-pressed="false">مغلقة</button>
+  </nav>
+</header>
+
+<style>
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:12px}
+.card.late{border-color:var(--warn);box-shadow:inset 4px 0 0 var(--warn)}
+.row{display:flex;justify-content:space-between;gap:8px;align-items:flex-start}
+.name{font-size:19px;font-weight:700;line-height:1.2;overflow-wrap:anywhere}
+.svc{display:inline-block;margin-top:4px;font-size:13px;font-weight:600;padding:2px 10px;border-radius:999px;background:light-dark(#fbe6dd,#3a2219);color:var(--acc)}
+.age{font-size:13px;color:var(--mute);white-space:nowrap;text-align:left}
+.age.bad{color:var(--warn);font-weight:700}
+.stage{font-size:12px;font-weight:700;padding:2px 8px;border-radius:999px;background:light-dark(#e8edf5,#243042);margin-top:4px;display:inline-block}
+dl{display:grid;grid-template-columns:auto 1fr;gap:2px 10px;margin:10px 0 0;font-size:14px}
+dt{color:var(--mute)}dd{margin:0;overflow-wrap:anywhere}
+.last{margin-top:8px;font-size:13px;color:var(--mute);border-top:1px dashed var(--line);padding-top:8px}
+.contact{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.contact a{display:flex;align-items:center;justify-content:center;min-height:48px;border-radius:12px;font-weight:700;text-decoration:none}
+.call{background:var(--ok);color:#fff}.wa{background:light-dark(#e3f4ea,#173226);color:var(--ok);border:1px solid var(--ok)}
+.num{font-size:13px;color:var(--mute);text-align:center;margin-top:4px;direction:ltr}
+.acts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:10px}
+.acts button{background:light-dark(#eef0f3,#222c39);font-size:14px;padding:6px}
+.acts .good{background:light-dark(#e3f4ea,#173226);color:var(--ok)}
+.acts .bad{background:light-dark(#fbe4e3,#3a1c1b);color:var(--warn)}
+.empty{text-align:center;color:var(--mute);padding:40px 10px}
+.err{background:light-dark(#fbe4e3,#3a1c1b);color:var(--warn);border-radius:12px;padding:12px;margin-bottom:12px}
+</style>
+<main id="list"><p class="empty">جاري التحميل…</p></main>
+
+<style>
+.sheet{position:fixed;inset:0;background:rgba(0,0,0,.45);display:none;align-items:flex-end;justify-content:center;z-index:20}
+.sheet.open{display:flex}
+.panel{background:var(--card);width:100%;max-width:560px;border-radius:20px 20px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom));max-height:90vh;overflow:auto}
+.panel h2{margin:0 0 4px;font-size:19px}
+.panel p{margin:0 0 12px;color:var(--mute);font-size:14px}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:12px}
+.opts button{background:light-dark(#eef0f3,#222c39);font-size:15px}
+.opts button[aria-pressed=true]{background:var(--navy);color:#fff}
+label{display:block;font-size:14px;color:var(--mute);margin:8px 0 4px}
+textarea,input[type=datetime-local],input[type=password]{width:100%;font-size:16px;padding:10px;border-radius:12px;border:1px solid var(--line);background:var(--bg)}
+textarea{min-height:70px;resize:vertical}
+.btns{display:grid;grid-template-columns:2fr 1fr;gap:8px;margin-top:14px}
+.save{background:var(--acc);color:#fff}.cancel{background:light-dark(#eef0f3,#222c39)}
+.login{max-width:420px;margin:60px auto;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px}
+.login h2{margin:0 0 6px}
+.toast{position:fixed;bottom:calc(16px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);background:var(--navy);color:#fff;padding:10px 16px;border-radius:12px;font-size:14px;display:none;z-index:30}
+.toast.show{display:block}
+</style>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sh-title">
+  <form class="panel" id="sheet-form">
+    <h2 id="sh-title"></h2>
+    <p id="sh-sub"></p>
+    <div id="sh-reasons"></div>
+    <div id="sh-when"></div>
+    <label for="sh-note">ملاحظة (اختياري)</label>
+    <textarea id="sh-note" maxlength="2000" placeholder="ماذا قال العميل؟"></textarea>
+    <div class="btns"><button class="save" type="submit" id="sh-save">حفظ</button><button class="cancel" type="button" id="sh-cancel">إلغاء</button></div>
+  </form>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+const API = 'https://gwjtfmpkctmqcrqoltsi.supabase.co/rest/v1/rpc/';
+const PUB = 'sb_publishable_pmBQsMGSYUj9qTFa8x5iuw_eeLhlWs2';
+const KEY_NAME = 'bp_owner_key';
+
+const SVC = {mainland_setup:'تأسيس شركة - مين لاند', freezone_setup:'تأسيس شركة - فري زون', golden_visa:'الإقامة الذهبية',
+  residency_visa:'إقامة / فيزا', renewal:'تجديد', property_valuation:'تقييم عقار', other:'خدمة أخرى'};
+const STAGE = {new:'جديد', contacted:'تم التواصل', qualified:'مؤهّل', quote_sent:'أُرسل عرض سعر', paid:'دفع', in_progress:'قيد التنفيذ', delivered:'تم التسليم', lost:'خسرناه'};
+const TL = {two_weeks:'خلال أسبوعين', one_month:'خلال شهر', three_months:'خلال 3 أشهر', exploring:'يستكشف فقط'};
+const LOST = {price:'السعر', not_eligible:'غير مؤهّل', no_answer:'لا يرد أبداً', chose_competitor:'ذهب لمنافس', just_exploring:'كان يستكشف فقط', other:'سبب آخر'};
+const OUT = {no_answer:'لم يرد', call_back:'تكلمنا', interested:'مؤهّل', not_suitable:'خسرناه', other:'ملاحظة'};
+const ACTIONS = [
+  {a:'no_answer', t:'لم يرد', cls:''},
+  {a:'talked', t:'تكلمنا', cls:''},
+  {a:'qualified', t:'مؤهّل', cls:'good'},
+  {a:'quote_sent', t:'أرسلت عرض', cls:''},
+  {a:'paid', t:'دفع', cls:'good'},
+  {a:'lost', t:'خسرناه', cls:'bad'}
+];
+const SHEET = {
+  no_answer:{t:'لم يرد', s:'متى تحاول مرة ثانية؟', when:[['3h','بعد 3 ساعات'],['tomorrow','غداً 10 صباحاً'],['2d','بعد يومين']], def:'3h'},
+  talked:{t:'تكلمنا', s:'متى المتابعة القادمة؟', when:[['3h','بعد 3 ساعات'],['tomorrow','غداً 10 صباحاً'],['2d','بعد يومين'],['7d','بعد أسبوع']], def:'tomorrow'},
+  qualified:{t:'مؤهّل', s:'العميل مناسب ومهتم. متى المتابعة؟', when:[['3h','بعد 3 ساعات'],['tomorrow','غداً 10 صباحاً'],['2d','بعد يومين']], def:'tomorrow'},
+  quote_sent:{t:'أرسلت عرض سعر', s:'متى تتابع معه على العرض؟', when:[['tomorrow','غداً 10 صباحاً'],['2d','بعد يومين'],['7d','بعد أسبوع']], def:'2d'},
+  paid:{t:'دفع', s:'سيُنقل الطلب إلى «مغلقة».', when:[]},
+  lost:{t:'خسرناه', s:'لماذا؟ هذا أهم سؤال في النظام كله.', when:[], reasons:true},
+  reopen:{t:'إعادة فتح الطلب', s:'سيرجع الطلب إلى «متابعة».', when:[['3h','بعد 3 ساعات'],['tomorrow','غداً 10 صباحاً']], def:'tomorrow'},
+  note:{t:'ملاحظة', s:'أضف ملاحظة على الطلب.', when:[]}
+};
+
+let data = null, tab = 'now', cur = null, choice = {when:null, reason:null}, timer = null;
+const $ = id => document.getElementById(id);
+const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const getKey = () => { try { return localStorage.getItem(KEY_NAME) || ''; } catch { return ''; } };
+const setKey = k => { try { k ? localStorage.setItem(KEY_NAME, k) : localStorage.removeItem(KEY_NAME); } catch {} };
+
+function toast(msg){ const t = $('toast'); t.textContent = msg; t.classList.add('show'); setTimeout(() => t.classList.remove('show'), 2500); }
+
+async function rpc(fn, body){
+  const r = await fetch(API + fn, {method:'POST', headers:{'apikey':PUB, 'Content-Type':'application/json'}, body:JSON.stringify(body)});
+  const txt = await r.text();
+  let j; try { j = JSON.parse(txt); } catch { j = txt; }
+  if (!r.ok) { const e = new Error((j && j.message) || ('HTTP ' + r.status)); e.code = j && j.code; throw e; }
+  return j;
+}
+
+function ago(iso){
+  const m = Math.round((Date.now() - new Date(iso).getTime()) / 60000);
+  if (m < 1) return 'الآن';
+  if (m < 60) return 'منذ ' + m + ' د';
+  const h = Math.round(m / 60);
+  if (h < 24) return 'منذ ' + h + ' س';
+  return 'منذ ' + Math.round(h / 24) + ' يوم';
+}
+function fmt(iso){
+  return new Date(iso).toLocaleString('ar-AE', {weekday:'short', day:'numeric', month:'short', hour:'numeric', minute:'2-digit'});
+}
+function digits(p){ return String(p || '').replace(/[^\d]/g, ''); }
+
+function bucket(l){
+  if (['paid','lost','delivered'].includes(l.stage)) return 'closed';
+  if (l.stage === 'new') return 'now';
+  if (l.follow_up && new Date(l.follow_up) <= new Date()) return 'now';
+  return 'follow';
+}
+
+function renderStats(){
+  const L = data.leads;
+  const n = s => L.filter(l => l.stage === s).length;
+  const due = L.filter(l => bucket(l) === 'now').length;
+  const items = [['اتصل الآن', due, due > 0], ['جديد', n('new')], ['مؤهّل', n('qualified')], ['عرض سعر', n('quote_sent')], ['دفع', n('paid')], ['خسرناه', n('lost')]];
+  $('stats').innerHTML = items.map(([t, v, hot]) => `<div class="st${hot ? ' hot' : ''}"><b>${v}</b><span>${t}</span></div>`).join('');
+}
+
+function card(l){
+  const late = l.stage === 'new' && (Date.now() - new Date(l.created).getTime()) > 5 * 60000;
+  const d = digits(l.phone);
+  const info = [
+    ['الدولة', l.country ? esc(l.country) + (l.in_uae ? ' (داخل الإمارات)' : '') : ''],
+    ['يبدأ', TL[l.timeline] || ''],
+    ['عقار 2M+', l.property_2m === true ? 'نعم' : l.property_2m === false ? 'لا' : ''],
+    ['يفضّل', l.contact_pref === 'whatsapp' ? 'واتساب' : l.contact_pref === 'call' ? 'مكالمة' : ''],
+    ['أفضل وقت', esc(l.best_time)],
+    ['البريد', esc(l.email)],
+    ['ملاحظاته', esc(l.notes)],
+    ['المتابعة', l.follow_up && l.stage !== 'new' ? fmt(l.follow_up) : ''],
+    ['سبب الخسارة', l.lost_reason ? LOST[l.lost_reason] : '']
+  ].filter(x => x[1]).map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join('');
+  const last = l.last ? `<div class="last">آخر إجراء: ${OUT[l.last.outcome] || (l.last.kind === 'note' ? 'ملاحظة' : '')}${l.last.note ? ' — ' + esc(l.last.note) : ''} · ${ago(l.last.at)} · مكالمات: ${l.calls}</div>` : '';
+  const acts = l.stage === 'lost' || l.stage === 'paid'
+    ? `<div class="acts"><button type="button" data-act="reopen" data-id="${l.id}">إعادة فتح</button><button type="button" data-act="note" data-id="${l.id}">ملاحظة</button></div>`
+    : `<div class="acts">${ACTIONS.map(x => `<button type="button" class="${x.cls}" data-act="${x.a}" data-id="${l.id}">${x.t}</button>`).join('')}</div>`;
+  return `<article class="card${late ? ' late' : ''}">
+    <div class="row"><div><div class="name">${esc(l.name)}</div><span class="svc">${SVC[l.service] || esc(l.service)}</span> <span class="stage">${STAGE[l.stage] || esc(l.stage)}</span></div>
+    <div class="age${late ? ' bad' : ''}">${late ? 'متأخر · ' : ''}${ago(l.created)}</div></div>
+    <dl>${info}</dl>${last}
+    ${d ? `<div class="contact"><a class="call" href="tel:+${d}">اتصال</a><a class="wa" href="https://wa.me/${d}" target="_blank" rel="noopener">واتساب</a></div><div class="num">+${d}</div>` : ''}
+    ${acts}</article>`;
+}
+
+function render(){
+  if (!data) return;
+  renderStats();
+  const L = data.leads.filter(l => bucket(l) === tab);
+  const empty = {now:'لا يوجد أحد ينتظر اتصالك الآن.', follow:'لا توجد متابعات قادمة.', closed:'لا توجد طلبات مغلقة بعد.'}[tab];
+  $('list').innerHTML = L.length ? L.map(card).join('') : `<p class="empty">${empty}</p>`;
+  $('upd').textContent = 'آخر تحديث ' + new Date().toLocaleTimeString('ar-AE', {hour:'numeric', minute:'2-digit'});
+}
+
+function loginView(msg){
+  clearInterval(timer);
+  $('stats').innerHTML = ''; $('upd').textContent = 'يحتاج مفتاح الدخول';
+  $('list').innerHTML = `<form class="login" id="login">
+    <h2>مفتاح الدخول</h2>
+    <p class="sub" style="color:var(--mute)">الصق المفتاح الذي نسخته من Supabase. يُحفظ على هذا الجهاز فقط.</p>
+    ${msg ? `<div class="err">${esc(msg)}</div>` : ''}
+    <label for="k">المفتاح</label><input type="password" id="k" autocomplete="off" required minlength="32">
+    <div class="btns"><button class="save" type="submit">دخول</button><span></span></div></form>`;
+  $('login').addEventListener('submit', e => { e.preventDefault(); setKey($('k').value.trim()); load(); });
+}
+
+async function load(){
+  const k = getKey();
+  if (!k) return loginView();
+  try {
+    data = await rpc('app_leads', {p_key:k});
+    render();
+    clearInterval(timer); timer = setInterval(load, 60000);
+  } catch (e) {
+    if (e.code === '28000' || /unauthorized/.test(e.message)) { setKey(''); loginView('المفتاح غير صحيح.'); }
+    else { $('upd').textContent = 'تعذّر التحديث'; if (!data) $('list').innerHTML = `<div class="err">تعذّر الاتصال: ${esc(e.message)}</div>`; }
+  }
+}
+
+function plan(code){
+  const d = new Date();
+  if (code === '3h') d.setHours(d.getHours() + 3);
+  else if (code === 'tomorrow') { d.setDate(d.getDate() + 1); d.setHours(10, 0, 0, 0); }
+  else if (code === '2d') { d.setDate(d.getDate() + 2); d.setHours(10, 0, 0, 0); }
+  else if (code === '7d') { d.setDate(d.getDate() + 7); d.setHours(10, 0, 0, 0); }
+  else return null;
+  return d.toISOString();
+}
+
+function openSheet(act, id){
+  const l = data.leads.find(x => x.id === id); if (!l) return;
+  const s = SHEET[act]; cur = {act, id}; choice = {when:s.def || null, reason:null};
+  $('sh-title').textContent = s.t + ' — ' + l.name;
+  $('sh-sub').textContent = s.s;
+  $('sh-reasons').innerHTML = s.reasons ? `<div class="opts">${Object.entries(LOST).map(([k, v]) => `<button type="button" data-reason="${k}" aria-pressed="false">${v}</button>`).join('')}</div>` : '';
+  $('sh-when').innerHTML = s.when.length ? `<div class="opts">${s.when.map(([k, v]) => `<button type="button" data-when="${k}" aria-pressed="${k === choice.when}">${v}</button>`).join('')}</div>` : '';
+  $('sh-note').value = '';
+  $('sheet').classList.add('open');
+}
+function closeSheet(){ $('sheet').classList.remove('open'); cur = null; }
+
+$('sheet').addEventListener('click', e => {
+  const r = e.target.closest('[data-reason]'), w = e.target.closest('[data-when]');
+  if (r) { choice.reason = r.dataset.reason; $('sh-reasons').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b === r)); }
+  if (w) { choice.when = w.dataset.when; $('sh-when').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b === w)); }
+  if (e.target === $('sheet')) closeSheet();
+});
+$('sh-cancel').addEventListener('click', closeSheet);
+$('sheet-form').addEventListener('submit', async e => {
+  e.preventDefault(); if (!cur) return;
+  if (cur.act === 'lost' && !choice.reason) { toast('اختر سبب الخسارة'); return; }
+  const note = $('sh-note').value.trim();
+  if (cur.act === 'note' && !note) { toast('اكتب الملاحظة'); return; }
+  const btn = $('sh-save'); btn.disabled = true;
+  try {
+    await rpc('app_log', {p_key:getKey(), p_request:cur.id, p_action:cur.act, p_note:note || null, p_follow_up:plan(choice.when), p_lost_reason:choice.reason});
+    closeSheet(); toast('تم الحفظ'); await load();
+  } catch (err) { toast('لم يُحفظ: ' + err.message); }
+  finally { btn.disabled = false; }
+});
+
+$('list').addEventListener('click', e => { const b = e.target.closest('[data-act]'); if (b) openSheet(b.dataset.act, b.dataset.id); });
+$('tabs').addEventListener('click', e => {
+  const b = e.target.closest('[data-tab]'); if (!b) return;
+  tab = b.dataset.tab; $('tabs').querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b)); render();
+});
+$('refresh').addEventListener('click', load);
+document.addEventListener('visibilitychange', () => { if (!document.hidden) load(); });
+load();
+}
+</script>
+</body>
+</html>
