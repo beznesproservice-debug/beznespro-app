@@ -104,6 +104,9 @@ textarea,input[type=datetime-local],input[type=password]{width:100%;font-size:16
 textarea{min-height:70px;resize:vertical}
 .btns{display:grid;grid-template-columns:2fr 1fr;gap:8px;margin-top:14px}
 .save{background:var(--acc);color:#fff}.cancel{background:light-dark(#eef0f3,#222c39)}
+.qbox{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px;white-space:pre-wrap;font-size:14px;margin:8px 0}
+.qbtns{display:grid;grid-template-columns:1fr 1fr;gap:8px}.qbtns a,.qbtns button{display:flex;align-items:center;justify-content:center;min-height:44px;border-radius:12px;font-weight:700;text-decoration:none;background:light-dark(#e3f4ea,#173226);color:var(--ok);border:1px solid var(--ok)}
+select.q{width:100%;font-size:16px;padding:10px;border-radius:12px;border:1px solid var(--line);background:var(--bg)}
 .login{max-width:420px;margin:60px auto;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px}
 .login h2{margin:0 0 6px}
 .toast{position:fixed;bottom:calc(16px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);background:var(--navy);color:#fff;padding:10px 16px;border-radius:12px;font-size:14px;display:none;z-index:30}
@@ -115,6 +118,7 @@ textarea{min-height:70px;resize:vertical}
     <p id="sh-sub"></p>
     <div id="sh-reasons"></div>
     <div id="sh-when"></div>
+    <div id="sh-quote"></div>
     <label for="sh-note">ملاحظة (اختياري)</label>
     <textarea id="sh-note" maxlength="2000" placeholder="ماذا قال العميل؟"></textarea>
     <div class="btns"><button class="save" type="submit" id="sh-save">حفظ</button><button class="cancel" type="button" id="sh-cancel">إلغاء</button></div>
@@ -153,7 +157,7 @@ const SHEET = {
   note:{t:'ملاحظة', s:'أضف ملاحظة على الطلب.', when:[]}
 };
 
-let dash = null, data = null, tab = 'now', cur = null, choice = {when:null, reason:null}, timer = null;
+let cat = [], dash = null, data = null, tab = 'now', cur = null, choice = {when:null, reason:null}, timer = null;
 const $ = id => document.getElementById(id);
 const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const getKey = () => { try { return localStorage.getItem(KEY_NAME) || ''; } catch { return ''; } };
@@ -286,6 +290,7 @@ async function load(){
   try {
     data = await rpc('app_leads', {p_key:k});
     try { dash = await rpc('app_dashboard', {p_key:k}); } catch {}
+    if (!cat.length) { try { cat = await rpc('app_catalog', {p_key:k}) || []; } catch {} }
     render();
     clearInterval(timer); timer = setInterval(load, 60000);
   } catch (e) {
@@ -312,7 +317,30 @@ function openSheet(act, id){
   $('sh-reasons').innerHTML = s.reasons ? `<div class="opts">${Object.entries(LOST).map(([k, v]) => `<button type="button" data-reason="${k}" aria-pressed="false">${v}</button>`).join('')}</div>` : '';
   $('sh-when').innerHTML = s.when.length ? `<div class="opts">${s.when.map(([k, v]) => `<button type="button" data-when="${k}" aria-pressed="${k === choice.when}">${v}</button>`).join('')}</div>` : '';
   $('sh-note').value = '';
+  $('sh-quote').innerHTML = '';
+  if (act === 'quote_sent' && cat.length) {
+    const fam = {mainland_setup:['mainland_setup'], freezone_setup:['freezone_setup'], golden_visa:['golden_visa','property_valuation'], residency_visa:['residency_visa'], renewal:['renewal'], property_valuation:['property_valuation','golden_visa']}[l.service];
+    const items = cat.filter(c => c.price_aed !== null && (!fam || fam.includes(c.service)));
+    const list = items.length ? items : cat.filter(c => c.price_aed !== null);
+    $('sh-quote').innerHTML = `<label for="q-item">عرض سعر جاهز (اختياري)</label><select class="q" id="q-item"><option value="">— اختر الخدمة —</option>${list.map(c => `<option value="${esc(c.id)}">${esc(c.name_ar)} · ${fmtPrice(c)}${c.price_confirmed ? '' : ' (غير مؤكد)'}</option>`).join('')}</select><div id="q-out"></div>`;
+    $('q-item').addEventListener('change', () => buildQuote(l));
+  }
   $('sheet').classList.add('open');
+}
+function fmtPrice(c){ const n = v => Number(v).toLocaleString('en'); return c.price_max_aed ? `من ${n(c.price_aed)} إلى ${n(c.price_max_aed)} درهم` : `${n(c.price_aed)} درهم`; }
+function buildQuote(l){
+  const c = cat.find(x => x.id === $('q-item').value); const out = $('q-out');
+  if (!c) { out.innerHTML = ''; return; }
+  const first = String(l.name || '').split(' ')[0];
+  const lines = [`أهلاً ${first}، معك عماد من BeznesPro.`, '', `بخصوص طلبك: ${c.name_ar}`, `السعر: ${fmtPrice(c)}`];
+  if (c.typical_time_ar) lines.push(`المدة: ${c.typical_time_ar}`);
+  if (c.notes_ar) lines.push(c.notes_ar);
+  lines.push('', 'الموافقات النهائية تصدر من الجهات الحكومية المختصة.', 'لو مناسب لك، رد عليّ هنا ونبدأ بالإجراءات.');
+  const text = lines.join('\n'); const d = digits(l.phone);
+  out.innerHTML = `<div class="qbox" id="q-text"></div><div class="qbtns"><button type="button" id="q-copy">نسخ</button>${d ? `<a href="https://wa.me/${d}?text=${encodeURIComponent(text)}" target="_blank" rel="noopener">إرسال واتساب</a>` : '<span></span>'}</div>`;
+  $('q-text').textContent = text;
+  $('q-copy').addEventListener('click', async () => { try { await navigator.clipboard.writeText(text); toast('تم النسخ'); } catch { toast('انسخ النص يدوياً'); } });
+  if (!$('sh-note').value) $('sh-note').value = `عرض: ${c.name_ar} — ${fmtPrice(c)}`;
 }
 function closeSheet(){ $('sheet').classList.remove('open'); cur = null; }
 
