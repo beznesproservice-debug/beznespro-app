@@ -61,6 +61,7 @@ main{max-width:760px;margin:0 auto;padding:14px 12px 40px}
     <button type="button" data-tab="agents" aria-pressed="false">✳ وكلاء AI</button>
     <button type="button" data-tab="content" aria-pressed="false">✎ المحتوى</button>
     <button type="button" data-tab="closed" aria-pressed="false">✓ مغلقة</button>
+    <button type="button" data-tab="inv" aria-pressed="false">🧾 الفواتير</button>
   </nav>
 </header>
 
@@ -135,6 +136,21 @@ textarea{min-height:70px;resize:vertical}
 .qbox{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px;white-space:pre-wrap;font-size:14px;margin:8px 0}
 .qbtns{display:grid;grid-template-columns:1fr 1fr;gap:8px}.qbtns a,.qbtns button{display:flex;align-items:center;justify-content:center;min-height:44px;border-radius:12px;font-weight:700;text-decoration:none;background:light-dark(#e3f4ea,#173226);color:var(--ok);border:1px solid var(--ok)}
 select.q{width:100%;font-size:16px;padding:10px;border-radius:12px;border:1px solid var(--line);background:var(--bg)}
+.inv{position:fixed;inset:0;background:rgba(0,0,0,.6);display:none;z-index:25;overflow:auto;padding:16px}.inv.open{display:block}
+.ipanel{background:var(--card);max-width:760px;margin:0 auto;border-radius:18px;padding:16px;border:1px solid var(--line)}
+.ipanel .row{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:8px 0}.ipanel h2{margin:0;font-size:19px}
+.ig{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px}.ig label,.ck{font-size:14px;color:var(--mute)}
+.ig input,.it input{width:100%;font-size:16px;padding:8px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+.it{width:100%;border-collapse:collapse;margin:10px 0}.it th{font-size:12px;color:var(--mute);text-align:start;padding:4px}.it td{padding:3px}.it td:nth-child(2){width:120px}.it td:nth-child(3),.it td:nth-child(4){width:50px;text-align:center}
+.ipanel button:not(.save):not(.cancel){background:#1b2539;color:var(--ink)}
+#printarea{display:none}
+@media print{body>*:not(#printarea){display:none!important}#printarea{display:block!important}body{background:#fff;padding:0!important}@page{size:A4;margin:12mm}}
+.pv{font-family:Arial,Helvetica,sans-serif;color:#1d2433;background:#fff;direction:ltr;font-size:12px;width:100%}
+.pv .hd{display:flex;justify-content:space-between;align-items:flex-start}.pv .brand{display:flex;gap:12px;align-items:center}.pv .brand img{height:70px}
+.pv h1{font-size:22px;letter-spacing:.5px;margin:0;color:#1d2433}.pv .ttl{font-size:22px;font-weight:800;color:#1d2433}
+.pv table{width:100%;border-collapse:collapse;margin-top:8px}.pv td,.pv th{border:1px solid #d6d9df;padding:6px 8px;text-align:left}.pv th{background:#eef0f3}.pv .num{text-align:right;color:#1d2433;font-size:12px;direction:ltr}.pv{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.pv .tot td{border:0;border-top:1px solid #999;font-weight:700}.pv h3{margin:14px 0 4px;font-size:15px}.pv .st{text-align:center;margin-top:16px}.pv .st img{height:62px}
+.pv .bank{white-space:pre-wrap}
 .login{max-width:420px;margin:60px auto;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px}
 .login h2{margin:0 0 6px}
 .toast{position:fixed;bottom:calc(16px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);background:var(--navy);color:#fff;padding:10px 16px;border-radius:12px;font-size:14px;display:none;z-index:30}
@@ -152,6 +168,17 @@ select.q{width:100%;font-size:16px;padding:10px;border-radius:12px;border:1px so
     <div class="btns"><button class="save" type="submit" id="sh-save">حفظ</button><button class="cancel" type="button" id="sh-cancel">إلغاء</button></div>
   </form>
 </div>
+<div class="inv" id="inv" role="dialog" aria-modal="true" aria-labelledby="inv-t"><div class="ipanel">
+  <div class="row"><h2 id="inv-t">فاتورة</h2><button type="button" class="cancel" id="inv-x">إغلاق</button></div>
+  <div class="ig"><label>اسم العميل<input id="i-cust"></label><label>التاريخ<input id="i-date" type="date"></label></div>
+  <table class="it"><thead><tr><th>البند (بالإنجليزي كما في فاتورتك)</th><th>المبلغ</th><th>ضريبة</th><th></th></tr></thead><tbody id="i-lines"></tbody></table>
+  <div class="row"><button type="button" id="i-add">+ بند</button><button type="button" id="i-tpl">تحميل قالب الخدمة</button></div>
+  <div class="ig"><label>ضريبة القيمة المضافة %<input id="i-vat" type="number" min="0" max="15" step="0.5" value="0"></label><label>المدفوع (درهم)<input id="i-paid" type="number" min="0" value="0"></label></div>
+  <label class="ck"><input type="checkbox" id="i-save-tpl"> احفظ هذه البنود كقالب لهذا النوع من الخدمة</label>
+  <p class="muted" id="i-sum"></p>
+  <div class="btns"><button class="save" type="button" id="i-save">حفظ وإصدار</button><button class="cancel" type="button" id="i-print" disabled>PDF / طباعة</button></div>
+</div></div>
+<div id="printarea" aria-hidden="true"></div>
 <div class="toast" id="toast" role="status"></div>
 
 <script>
@@ -244,8 +271,8 @@ function card(l){
   ].filter(x => x[1]).map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join('');
   const last = l.last ? `<div class="last">آخر إجراء: ${OUT[l.last.outcome] || (l.last.kind === 'note' ? 'ملاحظة' : '')}${l.last.note ? ' — ' + esc(l.last.note) : ''} · ${ago(l.last.at)} · مكالمات: ${l.calls}</div>` : '';
   const acts = l.stage === 'lost' || l.stage === 'paid'
-    ? `<div class="acts"><button type="button" data-act="reopen" data-id="${l.id}">إعادة فتح</button><button type="button" data-act="note" data-id="${l.id}">ملاحظة</button></div>`
-    : `<div class="acts">${ACTIONS.map(x => `<button type="button" class="${x.cls}" data-act="${x.a}" data-id="${l.id}">${x.t}</button>`).join('')}</div>`;
+    ? `<div class="acts"><button type="button" data-act="reopen" data-id="${l.id}">إعادة فتح</button><button type="button" data-act="note" data-id="${l.id}">ملاحظة</button><button type="button" data-inv="${l.id}">🧾 فاتورة</button></div>`
+    : `<div class="acts">${ACTIONS.map(x => `<button type="button" class="${x.cls}" data-act="${x.a}" data-id="${l.id}">${x.t}</button>`).join('')}<button type="button" data-inv="${l.id}" style="grid-column:1/-1">🧾 فاتورة</button></div>`;
   return `<article class="card${late ? ' late' : ''}">
     <div class="row"><div><div class="name">${esc(l.name)}</div><span class="svc">${SVC[l.service] || esc(l.service)}</span> <span class="stage">${STAGE[l.stage] || esc(l.stage)}</span></div>
     <div class="age${late ? ' bad' : ''}">${late ? 'متأخر · ' : ''}${ago(l.created)}</div></div>
@@ -372,6 +399,7 @@ function render(){
   renderStats();
   $('list').classList.toggle('dash', tab === 'dash');
   if (tab === 'pipe') { renderPipe(); return; }
+  if (tab === 'inv') { renderInvTab(); return; }
   if (tab === 'agents') { renderAgents(); return; }
   if (tab === 'content') { renderContent(); return; }
   if (tab === 'dash') { renderDash(); $('upd').textContent = 'آخر تحديث ' + new Date().toLocaleTimeString('ar-AE', {hour:'numeric', minute:'2-digit'}); return; }
@@ -452,6 +480,57 @@ function buildQuote(l){
   $('q-copy').addEventListener('click', async () => { try { await navigator.clipboard.writeText(text); toast('تم النسخ'); } catch { toast('انسخ النص يدوياً'); } });
   if (!$('sh-note').value) $('sh-note').value = `عرض: ${c.name_ar} — ${fmtPrice(c)}`;
 }
+let invData = null, invLead = null, invCur = null;
+const CO = {name:'BEZNESPRO SERVICES', sub:'Government Services | Business Setup | Golden Visa', trn:'105101744800001', legal:'Beznes Pro for Business Men & Women Services Co. L.L.C S.O.C', lic:'1529172', phone:'+971 58 691 2292', email:'beznespro.service@gmail.com', web:'www.beznesproservice.com'};
+async function loadInv(){ try { invData = await rpc('app_invoice_data', {p_key:getKey()}); } catch { invData = invData || {invoices:[], templates:{}, bank:'', next_no:''}; } }
+function lineRow(l){ return `<tr><td><input class="i-d" value="${esc(l.desc || '')}"></td><td><input class="i-a" type="number" step="0.01" min="0" value="${l.amount ?? ''}"></td><td><input class="i-t" type="checkbox" ${l.taxable ? 'checked' : ''}></td><td><button type="button" class="i-rm" aria-label="حذف">✕</button></td></tr>`; }
+function readLines(){ return [...$('i-lines').querySelectorAll('tr')].map(tr => ({desc:tr.querySelector('.i-d').value.trim(), amount:Number(tr.querySelector('.i-a').value || 0), taxable:tr.querySelector('.i-t').checked})).filter(l => l.desc && l.amount >= 0); }
+function invSum(){ const L = readLines(), v = Number($('i-vat').value || 0); const sub = L.reduce((a, l) => a + l.amount, 0), vat = L.filter(l => l.taxable).reduce((a, l) => a + l.amount, 0) * v / 100; $('i-sum').textContent = `المجموع ${sub.toLocaleString('en')} + ضريبة ${vat.toLocaleString('en', {maximumFractionDigits:2})} = ${(sub + vat).toLocaleString('en', {maximumFractionDigits:2})} درهم`; }
+async function openInv(id, existing){
+  await loadInv(); invLead = data.leads.find(x => x.id === id) || null; invCur = existing || (invData.invoices || []).find(b => b.request_id === id) || null;
+  $('inv-t').textContent = invCur ? 'فاتورة ' + invCur.invoice_no : 'فاتورة جديدة (' + (invData.next_no || '') + ')';
+  $('i-cust').value = invCur ? (invCur.customer_name || '') : (invLead ? invLead.name : '');
+  $('i-date').value = invCur ? invCur.issue_date : new Date(Date.now() - new Date().getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+  const lines = invCur ? invCur.lines : ((invLead && invData.templates[invLead.service]) || [{desc:'', amount:'', taxable:false}]);
+  $('i-lines').innerHTML = lines.map(lineRow).join('');
+  $('i-vat').value = invCur ? invCur.vat_rate : 0; $('i-paid').value = invCur ? invCur.paid_aed : 0; $('i-save-tpl').checked = false;
+  $('i-print').disabled = !invCur; invSum(); $('inv').classList.add('open');
+}
+function invHtml(b){
+  const n = v => Number(v || 0).toLocaleString('en', {minimumFractionDigits:2, maximumFractionDigits:2});
+  const sub = b.lines.reduce((a, l) => a + Number(l.amount), 0), out = Number(b.amount_aed) - Number(b.paid_aed || 0);
+  const bank = (invData && invData.bank) || '';
+  return `<div class="pv"><div class="hd"><div><div class="brand"><img src="logo.png" alt=""><h1>${CO.name}</h1></div><div><b>${CO.sub}</b></div><div><b>TRN: ${CO.trn}</b></div><div><b>Invoice No. ${esc(b.invoice_no)}</b></div></div><div class="ttl">${Number(b.vat_rate) > 0 ? 'TAX INVOICE' : 'INVOICE'}</div></div>
+  <table><tr><th>Customer</th><td>${esc(b.customer_name)}</td><th>Payment Status</th><td>${b.status === 'paid' ? 'Paid' : Number(b.paid_aed) > 0 ? 'Partially paid' : 'Unpaid'}</td></tr><tr><th>Invoice Date</th><td>${new Date(b.issue_date).toLocaleDateString('en-GB', {day:'2-digit', month:'short', year:'numeric'})}</td><th>Outstanding</th><td>${n(out)} AED</td></tr></table>
+  <table><tr><th>Description</th><th class="num">Amount (AED)</th></tr>${b.lines.map(l => `<tr><td>${esc(l.desc)}${Number(b.vat_rate) > 0 && l.taxable ? ' *' : ''}</td><td class="num">${n(l.amount)}</td></tr>`).join('')}</table>
+  <table class="tot"><tr><td>Subtotal</td><td class="num">${n(sub)} AED</td></tr>${Number(b.vat_rate) > 0 ? `<tr><td>VAT ${Number(b.vat_rate)}% (on items marked *)</td><td class="num">${n(b.vat_aed)} AED</td></tr>` : ''}<tr><td>Total</td><td class="num">${n(b.amount_aed)} AED</td></tr><tr><td>Paid</td><td class="num">${n(b.paid_aed)} AED</td></tr><tr><td>Outstanding</td><td class="num">${n(out)} AED</td></tr></table>
+  ${bank ? `<h3>BANK TRANSFER DETAILS</h3><table><tr><td class="bank">${esc(bank)}</td></tr></table>` : ''}
+  <h3>OFFICIAL CONTACT</h3><table><tr><th>WhatsApp / Phone</th><td>${CO.phone}</td></tr><tr><th>Email</th><td>${CO.email}</td></tr><tr><th>Website</th><td>${CO.web}</td></tr><tr><th>TRN</th><td>${CO.trn}</td></tr></table>
+  ${b.notes ? `<p>${esc(b.notes)}</p>` : ''}<div class="st"><img src="stamp.png" alt=""></div></div>`;
+}
+function printInv(b){ $('printarea').innerHTML = invHtml(b); const imgs = [...$('printarea').querySelectorAll('img')]; Promise.all(imgs.map(i => i.complete ? 0 : new Promise(r => { i.onload = i.onerror = r; }))).then(() => window.print()); }
+$('inv-x').addEventListener('click', () => $('inv').classList.remove('open'));
+$('i-add').addEventListener('click', () => { $('i-lines').insertAdjacentHTML('beforeend', lineRow({})); });
+$('i-tpl').addEventListener('click', () => { const t = invLead && invData.templates[invLead.service]; if (t) { $('i-lines').innerHTML = t.map(lineRow).join(''); invSum(); } else toast('لا يوجد قالب محفوظ لهذه الخدمة بعد'); });
+$('i-lines').addEventListener('click', e => { if (e.target.classList.contains('i-rm')) { e.target.closest('tr').remove(); invSum(); } });
+$('inv').addEventListener('input', invSum);
+$('i-save').addEventListener('click', async () => {
+  const L = readLines(); if (!L.length) { toast('أضف بنداً واحداً على الأقل'); return; }
+  const payload = {id:invCur ? invCur.id : null, customer_name:$('i-cust').value.trim(), issue_date:$('i-date').value, lines:L, vat_rate:Number($('i-vat').value || 0), paid_aed:Number($('i-paid').value || 0), save_template:$('i-save-tpl').checked};
+  const rid = invCur ? invCur.request_id : invLead && invLead.id; if (!rid) return;
+  $('i-save').disabled = true;
+  try { invCur = await rpc('app_invoice_save', {p_key:getKey(), p_request:rid, p:payload}); $('inv-t').textContent = 'فاتورة ' + invCur.invoice_no; $('i-print').disabled = false; toast('حُفظت ' + invCur.invoice_no); await loadInv(); }
+  catch (err) { toast('لم تُحفظ: ' + err.message); } finally { $('i-save').disabled = false; }
+});
+$('i-print').addEventListener('click', () => { if (invCur) printInv(invCur); });
+async function renderInvTab(){
+  await loadInv(); const I = invData.invoices || []; const out = I.reduce((a, b) => a + (Number(b.amount_aed) - Number(b.paid_aed || 0)), 0);
+  $('list').innerHTML = `<section class="dsec"><h3>الفواتير <span class="muted">· القادمة: ${esc(invData.next_no)}</span></h3><div class="kp"><div><b>${I.length}</b><span>فواتير</span></div><div><b>${I.filter(b => b.status !== 'paid').length}</b><span>غير مدفوعة بالكامل</span></div><div><b>${out.toLocaleString('en')}</b><span>المتبقي (درهم)</span></div></div>
+    ${I.map(b => `<div class="bar"><span>${esc(b.invoice_no)}</span><span class="muted">${esc(b.customer_name)} · ${Number(b.amount_aed).toLocaleString('en')} درهم · ${b.status === 'paid' ? 'مدفوعة' : 'متبقي ' + (Number(b.amount_aed) - Number(b.paid_aed)).toLocaleString('en')}</span><span><button type="button" data-open-inv="${b.id}">فتح</button></span></div>`).join('') || '<p class="muted">لا توجد فواتير بعد. افتح أي طلب واضغط «🧾 فاتورة».</p>'}</section>
+  <section class="dsec"><h3>بيانات البنك على الفاتورة</h3><p class="muted">اكتبها بنفسك كما تريد أن تظهر (البنك، اسم الحساب، رقم الحساب، IBAN). تُحفظ في قاعدة البيانات وتظهر في كل فاتورة.</p><textarea id="bank-t" rows="5" style="width:100%">${esc(invData.bank || '')}</textarea><div class="btns"><button class="save" type="button" id="bank-s">حفظ</button><span></span></div></section>`;
+  $('bank-s').addEventListener('click', async () => { try { await rpc('app_set_bank', {p_key:getKey(), p_text:$('bank-t').value}); toast('تم الحفظ'); } catch (err) { toast('لم يُحفظ: ' + err.message); } });
+  $('list').querySelectorAll('[data-open-inv]').forEach(btn => btn.addEventListener('click', () => { const b = I.find(x => x.id === btn.dataset.openInv); openInv(b.request_id, b); }));
+}
 function closeSheet(){ $('sheet').classList.remove('open'); cur = null; }
 
 $('sheet').addEventListener('click', e => {
@@ -478,7 +557,7 @@ $('sheet-form').addEventListener('submit', async e => {
   finally { btn.disabled = false; }
 });
 
-$('list').addEventListener('click', e => { const b = e.target.closest('[data-act]'); if (b) openSheet(b.dataset.act, b.dataset.id); });
+$('list').addEventListener('click', e => { const v = e.target.closest('[data-inv]'); if (v) { openInv(v.dataset.inv); return; } const b = e.target.closest('[data-act]'); if (b) openSheet(b.dataset.act, b.dataset.id); });
 $('tabs').addEventListener('click', e => {
   const b = e.target.closest('[data-tab]'); if (!b) return;
   tab = b.dataset.tab; $('tabs').querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b)); render();
